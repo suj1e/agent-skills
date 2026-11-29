@@ -34,7 +34,7 @@ A replacement that removes 200 lines but requires a risky data migration is not 
 
 Choose `replace` only when all of these are true:
 
-- The existing capability covers the required behavior.
+- The official/standard/first-party capability (or a genuinely mature package when none exists) covers the required behavior.
 - The library or platform is maintained and license-compatible.
 - Integration does not change public behavior.
 - Migration and verification are understood.
@@ -48,10 +48,15 @@ Choose `wrap` when:
 
 Choose `keep` when:
 
-- The logic is business-specific.
-- It is trivial glue with no meaningful edge cases.
-- A dependency would add startup, security, or distribution cost.
-- The project intentionally owns the behavior as a product contract.
+- No official/standard/existing/mature option covers the behavior.
+- The logic is a deliberate business or policy boundary.
+- It is trivial glue with no meaningful edge cases and no growing coverage.
+- A dependency would add unacceptable startup, security, or distribution cost.
+- Migration cost genuinely exceeds maintenance risk, with evidence.
+
+Do not choose `keep` only because migration is inconvenient. Do not leave a
+second map, duplicate helper, or compatibility shim merely to avoid the official
+migration.
 
 Choose `delete` when:
 
@@ -73,6 +78,8 @@ Use evidence, not popularity alone.
 - License: compatible with the project's distribution.
 - Maintenance: recent official release or active repository; explain if not.
 - Adoption: downloads/stars are supporting signals, not proof. Report the signal and its limits.
+- Official-first: show the stdlib/platform/first-party option first; explain if it does not fit.
+- Elegance: prefer one canonical implementation and delete the superseded path.
 - Alternatives: compare the stdlib/platform/existing dependency, at least one mature package, and keep.
 - Security: advisories, dependency tree, recent fixes.
 - Compatibility: framework/runtime/platform versions.

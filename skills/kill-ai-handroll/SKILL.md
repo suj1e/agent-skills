@@ -119,6 +119,40 @@ Source: <official URL> (version/tag, accessed YYYY-MM-DD)
 Popularity, download counts, stars, and third-party comparisons are supporting
 signals only. They never replace the official source.
 
+### Solution hierarchy: official first
+
+When an official solution fits, use it. Do not keep a local implementation
+merely because it already exists or because migration takes effort.
+
+Prefer, in order:
+
+1. **Language/runtime standard library** or platform API.
+2. **First-party/official package** for the framework (for example, CodeMirror's
+   own language packages, Electron APIs, React APIs).
+3. **An approved dependency already in the project**, used through its supported API.
+4. **A mature maintained third-party package** with a clear fit and evidence.
+5. **Hand-written code** only when no higher option fits. This requires an ADR or
+   a justified `keep` with evidence, not "it is only a small helper" and not
+   "migration is inconvenient".
+
+A wrapper is acceptable only when it enforces a real project boundary, policy,
+or contract. Do not add a second mapping table, duplicate formatter, compatibility
+shim, or parallel code path to avoid doing the official migration.
+
+### Elegance standard
+
+An elegant remediation:
+
+- Has one canonical implementation, not a second map or parallel helper.
+- Uses the framework's documented composition and extension points.
+- Removes the old path after migrating callers; no permanent shim.
+- Keeps public behavior stable unless the change is explicitly approved.
+- Has behavior tests at the boundaries where the old implementation was fragile.
+- Adds no speculative abstraction or "just in case" adapter.
+
+If a solution is merely "less work" but leaves duplicate logic, it is not a valid
+recommendation.
+
 ### Mature solution report
 
 A finding must report **mature solution options**, not only an official citation.
@@ -136,11 +170,21 @@ For every option, include:
 
 Also include a `keep` option when the current code may be justified. A report that
 lists only one library without comparing the stdlib/platform/existing dependency
-and the keep option is incomplete.
+and the keep option is incomplete. The official/first-party option must appear
+first in the comparison when one exists.
+
+A `keep` recommendation is only valid when at least one is true:
+
+- No official, standard, existing, or mature package covers the behavior.
+- The local code is a deliberate, tested policy/business boundary.
+- The migration cost genuinely exceeds the maintenance risk, with evidence.
+- A dependency would violate a security, licensing, startup, or distribution constraint.
+
+"Migration is more work" is not enough.
 
 Official source answers **"is this claim true?"**  
 Maturity and adoption answer **"is this a sane dependency?"**  
-Both are required; neither replaces the other.
+Fit and elegance answer **"is this the right design?"** All three are required.
 
 ### Library evaluation
 
@@ -223,6 +267,7 @@ Then execute:
 - Update callers, contracts, docs, and generated types together.
 - Do not remove an old path until every caller is migrated.
 - Do not add a compatibility shim unless the project explicitly requires one.
+- Remove the old path once every caller is migrated; do not leave parallel implementations.
 - Re-run the narrow test suite for the affected subsystem, then the project gate.
 
 If the migration reveals that the library is a poor fit, stop and return to the report. Do not force the replacement.

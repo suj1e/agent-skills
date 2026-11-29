@@ -26,9 +26,14 @@ Repeat one block per finding, ordered by priority then confidence.
 
 | Option | Type | Official source (version/date) | Maturity/adoption | Fit | Cost/risk |
 | --- | --- | --- | --- | --- | --- |
-| ... | stdlib / platform / existing dep / package / internal | ... | releases, downloads/stars, maintenance | covers / misses | ... |
+| Official/standard option | stdlib / platform / first-party | ... | releases, adoption, maintenance | covers / misses | ... |
+| Existing dependency | existing dep | ... | ... | ... | ... |
+| Mature third-party | package | ... | ... | ... | ... |
+| Keep current | local | n/a | n/a | exact current behavior | maintenance burden |
 
 - **Recommendation:** `replace` | `wrap` | `keep` | `delete` | `needs-adr`
+- **Official-first check:** what official/standard option exists; if not chosen, why
+- **Elegance check:** what duplicate/shim/parallel path is removed
 - **Why this option:** the decisive tradeoff
 - **Effort:** small | medium | large
 - **Risk:** behavior / compatibility / security / bundle / migration
@@ -93,12 +98,14 @@ Do not start with a mass migration. Start with the smallest change that removes 
 
 | Option | Type | Official source (version/date) | Maturity/adoption | Fit | Cost/risk |
 | --- | --- | --- | --- | --- | --- |
-| `@codemirror/language-data` + `matchFilename` | package | CodeMirror docs/source, 6.5.2, 2026-11-29 | official CodeMirror package, active | covers common languages; not `mdx`/`pyi` | small wrapper for missing names |
+| CodeMirror language-data + `matchFilename` | first-party package | CodeMirror docs/source, 6.5.2, 2026-11-29 | official package, active | covers common languages; not `mdx`/`pyi` | small explicit overrides |
 | Extend current map | local | n/a | n/a | exact current behavior | keeps maintenance burden |
 | Keep current | local | n/a | n/a | no migration | coverage stays limited |
 
 - **Recommendation:** `wrap`
-- **Why this option:** remove the broad map, retain explicit `mdx`/`pyi` overrides.
+- **Official-first check:** CodeMirror's own language-data is the official option and is preferred.
+- **Elegance check:** remove the broad local map; keep only documented MDX/PYI overrides.
+- **Why this option:** remove the broad map without losing current extensions.
 - **Migration surface:** one editor component; no persisted data.
 - **Effort:** medium
 - **Risk:** unknown extensions must stay plain text; extra language packages.
