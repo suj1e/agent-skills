@@ -21,13 +21,24 @@ Repeat one block per finding, ordered by priority then confidence.
 - **Current behavior:** what the code does and why it is hand-rolled
 - **Callers/tests:** where it is used; what proves it matters
 - **Existing capability:** package, platform API, standard library, or internal helper
-- **Why it fits:** behavior, license, maintenance, compatibility
 - **Migration surface:** files, public types, contracts, persisted data
+- **Mature solution options:**
+
+| Option | Type | Official source (version/date) | Maturity/adoption | Fit | Cost/risk |
+| --- | --- | --- | --- | --- | --- |
+| ... | stdlib / platform / existing dep / package / internal | ... | releases, downloads/stars, maintenance | covers / misses | ... |
+
 - **Recommendation:** `replace` | `wrap` | `keep` | `delete` | `needs-adr`
+- **Why this option:** the decisive tradeoff
 - **Effort:** small | medium | large
 - **Risk:** behavior / compatibility / security / bundle / migration
 - **Confidence:** high | medium | low
-- **Verification:** tests or commands that should prove the change
+- **Remediation plan:**
+  1. Change:
+  2. Tests:
+  3. Rollout:
+  4. Rollback:
+  5. Verification:
 - **Notes:** unknowns and constraints
 
 ## Justified exceptions
@@ -78,11 +89,24 @@ Do not start with a mass migration. Start with the smallest change that removes 
 - **Current behavior:** maps extensions to a small set of CodeMirror language extensions.
 - **Callers/tests:** `FileEditor.tsx`; no direct tests for unknown extensions.
 - **Existing capability:** `@codemirror/language-data` exposes `LanguageDescription.matchFilename`.
-- **Why it fits:** same editor stack; lazy language loading; covered by the CodeMirror project.
+- **Mature solution options:**
+
+| Option | Type | Official source (version/date) | Maturity/adoption | Fit | Cost/risk |
+| --- | --- | --- | --- | --- | --- |
+| `@codemirror/language-data` + `matchFilename` | package | CodeMirror docs/source, 6.5.2, 2026-11-29 | official CodeMirror package, active | covers common languages; not `mdx`/`pyi` | small wrapper for missing names |
+| Extend current map | local | n/a | n/a | exact current behavior | keeps maintenance burden |
+| Keep current | local | n/a | n/a | no migration | coverage stays limited |
+
+- **Recommendation:** `wrap`
+- **Why this option:** remove the broad map, retain explicit `mdx`/`pyi` overrides.
 - **Migration surface:** one editor component; no persisted data.
-- **Recommendation:** `replace`
-- **Effort:** small
-- **Risk:** behavior for unknown extensions must stay null/plain text.
+- **Effort:** medium
+- **Risk:** unknown extensions must stay plain text; extra language packages.
 - **Confidence:** high
-- **Verification:** open representative files; add a test for unknown and mixed-case extensions.
-- **Notes:** do not add a second mapping table around `matchFilename`.
+- **Remediation plan:**
+  1. Change: `FileEditor` to resolve `LanguageDescription`, load asynchronously, add MDX/PYI overrides.
+  2. Tests: known, unknown, uppercase, MDX, PYI, no extra mapping table.
+  3. Rollout: one commit, no data migration.
+  4. Rollback: restore `file-language.ts`.
+  5. Verification: desktop typecheck/test and `just check`.
+- **Notes:** do not add a second general-purpose mapping table.

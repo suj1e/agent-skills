@@ -72,7 +72,8 @@ Use evidence, not popularity alone.
 - Source: official documentation and official source code/tests for the version in use.
 - License: compatible with the project's distribution.
 - Maintenance: recent official release or active repository; explain if not.
-- Adoption: downloads/stars are supporting signals, not proof.
+- Adoption: downloads/stars are supporting signals, not proof. Report the signal and its limits.
+- Alternatives: compare the stdlib/platform/existing dependency, at least one mature package, and keep.
 - Security: advisories, dependency tree, recent fixes.
 - Compatibility: framework/runtime/platform versions.
 - Size: initial bundle and runtime memory where relevant.

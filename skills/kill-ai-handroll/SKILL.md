@@ -119,6 +119,29 @@ Source: <official URL> (version/tag, accessed YYYY-MM-DD)
 Popularity, download counts, stars, and third-party comparisons are supporting
 signals only. They never replace the official source.
 
+### Mature solution report
+
+A finding must report **mature solution options**, not only an official citation.
+For every option, include:
+
+- Option name and type: standard library, platform API, existing dependency,
+  internal module, or external package.
+- Official source and version/tag/access date.
+- Maintenance: latest official release, release cadence, repository activity.
+- Adoption: downloads/stars are supporting signals; say whether adoption is strong,
+  moderate, or unknown.
+- License, security, compatibility, bundle/runtime cost.
+- Fit: what behavior it covers, what it does not cover, migration cost.
+- Why it is or is not the recommended option.
+
+Also include a `keep` option when the current code may be justified. A report that
+lists only one library without comparing the stdlib/platform/existing dependency
+and the keep option is incomplete.
+
+Official source answers **"is this claim true?"**  
+Maturity and adoption answer **"is this a sane dependency?"**  
+Both are required; neither replaces the other.
+
 ### Library evaluation
 
 For every proposed replacement, check:
@@ -171,14 +194,28 @@ The report must contain:
 2. Summary counts.
 3. Ranked findings in `P0`, `P1`, `P2` order.
 4. A `keep` / exception section with reasons.
-5. Proposed structural guards for repeated classes.
-6. Verification steps for any proposed change.
+5. For each finding, mature solution options and the recommended one.
+6. For each finding, a concrete remediation plan with files, tests, rollout,
+   rollback, and verification.
+7. Proposed structural guards for repeated classes.
+8. Verification steps for any proposed change.
 
 Never present a regex hit as a confirmed defect. Use `candidate` language when the evidence is incomplete.
 
 ## 8. Remediation
 
 Only start after the user selects findings.
+
+Before editing, write the remediation plan for the selected finding:
+
+- Exact files and symbols to change.
+- Behavior that must remain identical.
+- New or updated tests.
+- Dependency and generated-type changes.
+- Rollout and rollback steps.
+- Verification commands.
+
+Then execute:
 
 - One finding per change set.
 - Preserve user-visible behavior unless the user explicitly changes it.
@@ -237,6 +274,7 @@ A justified exception is a valid result. A report with no findings is better tha
 - Audit before editing.
 - Evidence before recommendation.
 - Primary source before external claim.
+- Mature options before a single recommendation.
 - Existing dependency before new dependency.
 - Standard library and platform API before a package.
 - One change at a time.

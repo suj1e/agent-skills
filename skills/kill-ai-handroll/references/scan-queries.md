@@ -84,6 +84,8 @@ Use primary sources before recommending:
 - Official documentation for the version in use.
 - Official source code, tests, changelog, or release notes when behavior matters.
 - Package metadata: license, latest official version, release cadence, maintenance.
+- Adoption signals: downloads/stars, with the caveat that they are supporting evidence.
+- Compare against stdlib/platform/existing dependency and keep.
 - Record the version/tag/commit and access date in the finding.
 - Security advisories and dependency tree.
 - Compatibility with the project's React/Electron/Go versions.
