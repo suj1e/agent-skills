@@ -69,8 +69,9 @@ Choose `needs-adr` when:
 
 Use evidence, not popularity alone.
 
+- Source: official documentation and official source code/tests for the version in use.
 - License: compatible with the project's distribution.
-- Maintenance: recent release or active repository; explain if not.
+- Maintenance: recent official release or active repository; explain if not.
 - Adoption: downloads/stars are supporting signals, not proof.
 - Security: advisories, dependency tree, recent fixes.
 - Compatibility: framework/runtime/platform versions.

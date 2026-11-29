@@ -91,13 +91,42 @@ For each candidate, collect:
 
 Do not report a candidate that has no call sites unless the recommendation is `delete`.
 
+### External facts: use the primary source
+
+When a finding depends on an external API, package, framework, platform behavior,
+license, release, or security claim, verify it against a primary source. Do not
+rely on memory, search snippets, blog posts, AI summaries, or another repository's
+description.
+
+Required source checks:
+
+- **Official documentation** for the exact version used by the project.
+- **Official source code, release notes, changelog, or tests** when behavior or
+  edge cases are not clear from the documentation.
+- **Release/tag/commit** for any package or repository claim.
+- **Access date** and the version checked.
+
+If the official docs and official source code disagree, report the released
+version's behavior and cite both. If the primary source cannot be accessed,
+mark the finding `unverified` and do not recommend a replacement.
+
+Record the citation in the finding:
+
+```text
+Source: <official URL> (version/tag, accessed YYYY-MM-DD)
+```
+
+Popularity, download counts, stars, and third-party comparisons are supporting
+signals only. They never replace the official source.
+
 ### Library evaluation
 
 For every proposed replacement, check:
 
-- Primary source and official documentation.
+- Official documentation for the version in use.
+- Official source code, release notes, or tests where behavior matters.
 - License compatibility.
-- Latest release and recent maintenance activity.
+- Latest official release and recent maintenance activity.
 - Security advisories and dependency tree.
 - Framework/runtime compatibility (for example React 19, Electron, Go version).
 - Bundle/runtime cost.
@@ -186,6 +215,7 @@ Include:
 - The existing or proposed capability.
 - Why the replacement is behaviorally equivalent.
 - What tests or call sites prove the claim.
+- The official source, version/tag, and access date for external claims.
 - What was not verified.
 
 Do not use "looks like", "probably", or "could be replaced" without labeling it as a candidate and explaining the missing evidence.
@@ -206,6 +236,7 @@ A justified exception is a valid result. A report with no findings is better tha
 
 - Audit before editing.
 - Evidence before recommendation.
+- Primary source before external claim.
 - Existing dependency before new dependency.
 - Standard library and platform API before a package.
 - One change at a time.

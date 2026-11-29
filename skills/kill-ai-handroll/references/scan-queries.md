@@ -81,8 +81,10 @@ If a dependency is present only for another subsystem, say so; do not assume it 
 
 Use primary sources before recommending:
 
-- Official documentation and source repository.
-- Package metadata: license, latest version, release cadence, maintenance.
+- Official documentation for the version in use.
+- Official source code, tests, changelog, or release notes when behavior matters.
+- Package metadata: license, latest official version, release cadence, maintenance.
+- Record the version/tag/commit and access date in the finding.
 - Security advisories and dependency tree.
 - Compatibility with the project's React/Electron/Go versions.
 - Bundle/runtime cost for the target surface.
@@ -105,5 +107,6 @@ For every hit selected for the report:
 - [ ] Find at least one caller or confirm it is dead.
 - [ ] Check tests and failure behavior.
 - [ ] Check for an existing dependency or internal helper.
-- [ ] Check a primary source for the proposed replacement.
+- [ ] Check official documentation and, where behavior matters, official source code/tests for the proposed replacement.
+- [ ] Record the version/tag/commit and access date.
 - [ ] Record what was not verified.
